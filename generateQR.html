@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>generateQR</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        #qrcode { margin-top: 20px; }
+        .container { text-align: center; padding: 50px; }
+        input { padding: 10px; width: 300px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>QR Code Gen</h2>
+        <input type="text" id="text-input" placeholder="Input domain or text here">
+        <button onclick="generateQR()">Generate</button>
+        
+        <div id="qrcode"></div>
+    </div>
+
+    <script>
+        // 初始化 QRCode 對象
+        var qrcode = new QRCode(document.getElementById("qrcode"), {
+            width: 400,
+            height: 400,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.L // 糾錯等級
+        });
+
+        function generateQR() {
+            var elText = document.getElementById("text-input");
+            if (!elText.value) {
+                alert("input something please");
+                return;
+            }
+            // 調用庫函數生成
+            qrcode.makeCode(elText.value);
+        }
+    </script>
+</body>
+</html>
